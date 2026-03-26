@@ -216,61 +216,87 @@ body { font-family: 'DM Sans', sans-serif; background: var(--paper); color: var(
 
 /* RESULTS */
 .result-header {
-  background: var(--ink); border-radius: 18px; padding: 38px 44px;
-  color: #fff; margin-bottom: 28px; position: relative; overflow: hidden;
+  background: var(--ink); border-radius: 18px; padding: 32px 32px;
+  color: #fff; margin-bottom: 22px; position: relative; overflow: hidden;
 }
 .result-header::after {
-  content: ''; position: absolute; right: 44px; top: 50%; transform: translateY(-50%);
-  width: 110px; height: 110px; border: 3px solid rgba(201,168,76,.25); border-radius: 50%;
+  content: ''; position: absolute; right: 32px; top: 50%; transform: translateY(-50%);
+  width: 90px; height: 90px; border: 3px solid rgba(201,168,76,.2); border-radius: 50%;
 }
-.result-header h2 { font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 6px; }
-.result-header .pinfo { font-size: 13px; color: #bbb; }
-.result-header .pinfo strong { color: var(--gold); }
+.result-header h2 { font-family: 'Playfair Display', serif; font-size: 24px; margin-bottom: 10px; }
+.result-header .pinfo { display: flex; flex-direction: column; gap: 2px; }
+.result-header .pinfo strong { color: var(--gold); font-size: 17px; font-family: 'Playfair Display', serif; }
+.result-header .pinfo span { font-size: 12px; color: #aaa; line-height: 1.6; }
 
-.stat-row { display: flex; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+.stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
 .stat-card {
-  flex: 1; min-width: 160px; background: var(--card);
-  border: 1px solid var(--border); border-radius: 13px; padding: 22px; text-align: center;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 13px; padding: 18px 12px; text-align: center;
 }
-.stat-card .big { font-family: 'Playfair Display', serif; font-size: 48px; font-weight: 900; line-height: 1; margin-bottom: 4px; }
-.stat-card .lbl { font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.stat-card .big { font-family: 'Playfair Display', serif; font-size: 40px; font-weight: 900; line-height: 1; margin-bottom: 4px; }
+.stat-card .lbl { font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .c-low { color: var(--low); }
 .c-mid { color: var(--mid); }
 .c-high { color: var(--high); }
 
 .chart-card {
   background: var(--card); border: 1px solid var(--border);
-  border-radius: 14px; padding: 28px 32px; margin-bottom: 22px;
+  border-radius: 14px; padding: 24px 20px; margin-bottom: 20px;
 }
-.chart-card h3 { font-family: 'Playfair Display', serif; font-size: 19px; margin-bottom: 4px; }
-.chart-card p { font-size: 12px; color: var(--muted); margin-bottom: 22px; }
-.chart-scroll { overflow-x: auto; }
+.chart-card h3 { font-family: 'Playfair Display', serif; font-size: 18px; margin-bottom: 4px; }
+.chart-card p { font-size: 12px; color: var(--muted); margin-bottom: 18px; }
+.chart-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.chart-scroll::-webkit-scrollbar { height: 4px; }
+.chart-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
 
-.legend { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 18px; }
-.legend-item { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); }
-.leg-line { width: 22px; height: 3px; border-radius: 2px; }
-.leg-dot { width: 11px; height: 11px; border-radius: 50%; }
+/* Mobile chart hint */
+.scroll-hint {
+  display: none;
+  font-size: 11px; color: var(--muted); text-align: center;
+  margin-bottom: 10px; padding: 6px 12px; background: var(--paper);
+  border-radius: 6px; border: 1px solid var(--border);
+}
 
-.skill-bars { display: flex; flex-direction: column; gap: 9px; }
-.sb-row { display: flex; align-items: center; gap: 10px; }
+.legend { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); }
+.leg-line { width: 18px; height: 3px; border-radius: 2px; flex-shrink: 0; }
+.leg-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+/* SKILL BARS */
+.skill-bars { display: flex; flex-direction: column; gap: 14px; }
+
+/* Desktop row */
+.sb-row {
+  display: flex; align-items: center; gap: 10px;
+}
 .sb-id { font-size: 11px; font-weight: 600; color: var(--muted); width: 46px; flex-shrink: 0; }
 .sb-name { font-size: 12px; width: 185px; flex-shrink: 0; }
 .sb-track { flex: 1; height: 7px; background: var(--paper); border-radius: 99px; border: 1px solid var(--border); overflow: hidden; }
 .sb-fill { height: 100%; border-radius: 99px; transition: width .6s ease; }
-.sb-val { font-size: 12px; font-weight: 700; width: 28px; text-align: right; }
+.sb-val { font-size: 12px; font-weight: 700; width: 28px; text-align: right; flex-shrink: 0; }
 
+/* Category separator inside bars */
+.sb-category {
+  font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--muted); padding: 4px 0 2px; border-bottom: 1px solid var(--border);
+  margin-bottom: 4px;
+}
+
+.action-btns {
+  display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px;
+}
 .print-btn {
   display: inline-flex; align-items: center; gap: 8px; background: var(--card);
   color: var(--ink); border: 1.5px solid var(--border); border-radius: 9px;
-  padding: 10px 18px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600;
-  cursor: pointer; transition: all .14s;
+  padding: 12px 18px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: all .14s; flex: 1; justify-content: center;
 }
 .print-btn:hover { border-color: var(--ink); }
 .restart-btn {
   display: inline-flex; align-items: center; gap: 8px; background: var(--accent);
-  color: #fff; border: none; border-radius: 9px; padding: 11px 20px;
+  color: #fff; border: none; border-radius: 9px; padding: 12px 20px;
   font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600;
-  cursor: pointer; margin-left: 10px;
+  cursor: pointer; flex: 1; justify-content: center;
 }
 
 @media print {
@@ -278,14 +304,52 @@ body { font-family: 'DM Sans', sans-serif; background: var(--paper); color: var(
   .container { padding: 16px; }
 }
 @media (max-width: 620px) {
+  /* General */
+  .container { padding: 20px 14px 60px; }
+
+  /* Intro */
   .intro-hero { padding: 28px 20px; }
-  .intro-hero h2 { font-size: 26px; }
+  .intro-hero h2 { font-size: 24px; }
   .form-card { padding: 22px 18px; }
   .field-row { grid-template-columns: 1fr; }
+
+  /* Questions */
   .question-block { padding: 20px 16px; }
   .item-row { flex-wrap: wrap; }
   .item-scale { margin-left: 40px; }
   .scale-btn { width: 34px; height: 34px; font-size: 13px; }
+
+  /* Results header */
+  .result-header { padding: 24px 20px; border-radius: 14px; }
+  .result-header::after { display: none; }
+  .result-header h2 { font-size: 20px; }
+  .result-header .pinfo { font-size: 12px; }
+
+  /* Stat cards — stack 3 in a row but smaller */
+  .stat-row { grid-template-columns: repeat(3,1fr); gap: 8px; }
+  .stat-card { padding: 14px 8px; border-radius: 10px; }
+  .stat-card .big { font-size: 30px; }
+  .stat-card .lbl { font-size: 9px; letter-spacing: 0; }
+
+  /* Chart card */
+  .chart-card { padding: 20px 14px; border-radius: 12px; }
+  .chart-card h3 { font-size: 16px; }
+  .scroll-hint { display: block; }
+
+  /* Skill bars — reflow to stacked layout on mobile */
+  .sb-row { flex-wrap: wrap; gap: 4px; }
+  .sb-id { width: 44px; }
+  .sb-name { width: calc(100% - 54px); font-size: 12px; }
+  .sb-track { width: 100%; flex: none; margin-left: 44px; height: 8px; margin-top: 2px; }
+  .sb-val {
+    width: auto; margin-left: auto;
+    font-size: 13px; font-weight: 700;
+  }
+
+  /* Action buttons */
+  .action-btns { flex-direction: column; gap: 10px; }
+  .print-btn, .restart-btn { width: 100%; justify-content: center; padding: 14px; font-size: 14px; }
+  .restart-btn { margin-left: 0; }
 }
 </style>
 </head>
@@ -320,7 +384,7 @@ body { font-family: 'DM Sans', sans-serif; background: var(--paper); color: var(
           <input type="text" id="inp-codigo" placeholder="Digite o código fornecido" autocomplete="off" oninput="resetCodigoError()" onkeydown="if(event.key==='Enter')validateCodigo()" style="text-transform:uppercase;letter-spacing:.12em;font-weight:600;">
           <div id="codigo-error" style="display:none;margin-top:8px;padding:10px 14px;background:#fdf2ef;border:1.5px solid var(--low);border-radius:8px;font-size:13px;color:var(--low);align-items:center;gap:8px;">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-            Código inválido. Verifique e tente novamente.
+            <span>Código inválido. Verifique e tente novamente.</span>
           </div>
         </div>
       </div>
@@ -395,6 +459,7 @@ body { font-family: 'DM Sans', sans-serif; background: var(--paper); color: var(
     <div class="chart-card">
       <h3>Gráfico de Habilidades — Assertividade</h3>
       <p>Perfil traçado sobre a escala de 2 a 10 · HAS = Item A + Item B</p>
+      <div class="scroll-hint">← deslize para ver o gráfico completo →</div>
       <div class="chart-scroll">
         <canvas id="has-chart"></canvas>
       </div>
@@ -410,7 +475,7 @@ body { font-family: 'DM Sans', sans-serif; background: var(--paper); color: var(
       <p>Pontuação HAS (A + B) em cada par avaliado</p>
       <div class="skill-bars" id="skill-bars"></div>
     </div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;" class="no-print">
+    <div class="action-btns no-print">
       <button class="print-btn" onclick="window.print()">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
         Imprimir / Salvar PDF
@@ -686,7 +751,9 @@ function showResults() {
 
   const now = new Date().toLocaleDateString('pt-BR');
   document.getElementById('res-pinfo').innerHTML =
-    `<strong>${userData.nome}</strong> &nbsp;·&nbsp; ${userData.whats} &nbsp;·&nbsp; ${userData.email} &nbsp;·&nbsp; ${now}`;
+    `<strong>${userData.nome}</strong>` +
+    `<span>${userData.email}</span>` +
+    `<span>${userData.whats} &nbsp;·&nbsp; ${now}</span>`;
 
   const scores = QUESTIONS.map(q => ({ id: q.id, has: getHAS(q.id) }));
   const valid  = scores.filter(s => s.has !== null).map(s => s.has);
@@ -888,7 +955,14 @@ function drawChart(scores) {
 function renderBars(scores) {
   const container = document.getElementById('skill-bars');
   container.innerHTML = '';
+  let lastCat = '';
   scores.forEach(({ id, has }) => {
+    // Category separator
+    const cat = getCatFor(id);
+    if (cat !== lastCat) {
+      container.innerHTML += `<div class="sb-category">${cat}</div>`;
+      lastCat = cat;
+    }
     const irr   = answers[id].irrelevant;
     const pct   = has !== null ? ((has - 2) / 8) * 100 : 0;
     const color = has === null ? '#ccc' : has <= 4 ? 'var(--low)' : has <= 7 ? 'var(--mid)' : 'var(--high)';
@@ -919,35 +993,75 @@ function restart() {
 }
 
 // ─── ACCESS CODE ─────────────────────────────────────────
-const ACCESS_CODE = 'ABC1234';
+const MASTER_CODE = 'ABC1234';
+const SALT = 'RTN9K';
+const B36 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+function toBase36_2(n) {
+  n = ((n % 1296) + 1296) % 1296;
+  return B36[Math.floor(n / 36)] + B36[n % 36];
+}
+
+function computeChecksum(dateStr, days) {
+  const combined = dateStr + String(days).padStart(2,'0') + SALT;
+  let total = 0;
+  for (let i = 0; i < combined.length; i++) {
+    total += (i + 1) * combined.charCodeAt(i);
+  }
+  return toBase36_2(total % 1296);
+}
+
+function isCodeValid(code) {
+  code = code.trim().toUpperCase();
+  // Master code always works
+  if (code === MASTER_CODE) return { ok: true };
+
+  // Generated code format: RET-DDMMYY-DD-CS
+  const m = code.match(/^RET-(\d{6})-(\d{2})-([A-Z0-9]{2})$/);
+  if (!m) return { ok: false, msg: 'Formato inválido.' };
+
+  const dateStr = m[1], days = parseInt(m[2], 10), cs = m[3];
+
+  // Verify checksum
+  if (cs !== computeChecksum(dateStr, days))
+    return { ok: false, msg: 'Código inválido. Verifique e tente novamente.' };
+
+  // Verify date range
+  const dd = dateStr.slice(0,2), mm = dateStr.slice(2,4), yy = dateStr.slice(4,6);
+  const startDate = new Date(2000 + parseInt(yy), parseInt(mm)-1, parseInt(dd));
+  const endDate   = new Date(startDate);
+  endDate.setDate(endDate.getDate() + days);
+  const today = new Date(); today.setHours(0,0,0,0);
+
+  if (today < startDate) return { ok: false, msg: 'Este código ainda não está ativo.' };
+  if (today > endDate)   return { ok: false, msg: 'Este código expirou.' };
+
+  return { ok: true };
+}
 
 function validateCodigo() {
   const val = document.getElementById('inp-codigo').value.trim().toUpperCase();
-  if (val === ACCESS_CODE) {
-    // Correct — lock the code card, reveal the form
+  const result = isCodeValid(val);
+
+  if (result.ok) {
     document.getElementById('codigo-error').style.display = 'none';
     document.getElementById('card-codigo').style.opacity = '0.6';
     document.getElementById('card-codigo').style.pointerEvents = 'none';
     document.getElementById('card-dados').style.display = 'block';
     document.getElementById('btn-iniciar').style.display = 'flex';
     document.getElementById('inp-nome').focus();
-    // Animate in
     document.getElementById('card-dados').style.animation = 'fadeUp .3s ease both';
     document.getElementById('btn-iniciar').style.animation = 'fadeUp .35s ease both';
   } else {
-    // Wrong code
     const err = document.getElementById('codigo-error');
+    err.querySelector('span') ? err.querySelector('span').textContent = result.msg || 'Código inválido.' : null;
     err.style.display = 'flex';
     document.getElementById('inp-codigo').style.borderColor = 'var(--low)';
     document.getElementById('inp-codigo').style.boxShadow = '0 0 0 3px rgba(217,79,52,.12)';
-    // Shake animation
     document.getElementById('inp-codigo').animate([
-      { transform: 'translateX(0)' },
-      { transform: 'translateX(-6px)' },
-      { transform: 'translateX(6px)' },
-      { transform: 'translateX(-4px)' },
-      { transform: 'translateX(4px)' },
-      { transform: 'translateX(0)' },
+      { transform: 'translateX(0)' }, { transform: 'translateX(-6px)' },
+      { transform: 'translateX(6px)' }, { transform: 'translateX(-4px)' },
+      { transform: 'translateX(4px)' }, { transform: 'translateX(0)' },
     ], { duration: 320, easing: 'ease-out' });
   }
 }
